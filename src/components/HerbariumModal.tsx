@@ -312,50 +312,52 @@ export function HerbariumModal({
             {selectedSpecimen && selectedCopy && (
               <div
                 data-testid="specimen-spotlight"
-                className="flex items-center gap-4 rounded-[22px] border border-[#321E14]/12 bg-[#E8EFCF]/45 p-4 mb-5"
+                className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4 rounded-[22px] border border-[#321E14]/12 bg-[#E8EFCF]/45 p-4 mb-5"
               >
-                <div
-                  className="w-20 h-20 rounded-[18px] border border-[#321E14]/12 flex items-center justify-center shrink-0 p-1.5"
-                  style={{
-                    backgroundColor: isSelectedUnlocked
-                      ? selectedSpecimen.plateBg
-                      : '#FAF0DC',
-                  }}
-                >
-                  <BotanicalIllustration
-                    value={selectedSpecimen.value}
-                    locked={!isSelectedUnlocked}
-                    className="w-16 h-16"
-                  />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11px] uppercase tracking-[0.16em] text-[#321E14]/65 mb-0.5 tabular-nums">
-                    <span className="whitespace-nowrap">
-                      {h.cellLabel(selectedSpecimen.value)}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="italic normal-case tracking-normal font-editorial text-[0.88rem] whitespace-nowrap">
-                      {isSelectedUnlocked
-                        ? selectedSpecimen.latinName
-                        : h.hiddenSpecies}
-                    </span>
+                <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                  <div
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] border border-[#321E14]/12 flex items-center justify-center shrink-0 p-1.5"
+                    style={{
+                      backgroundColor: isSelectedUnlocked
+                        ? selectedSpecimen.plateBg
+                        : '#FAF0DC',
+                    }}
+                  >
+                    <BotanicalIllustration
+                      value={selectedSpecimen.value}
+                      locked={!isSelectedUnlocked}
+                      className="w-13 h-13 sm:w-16 sm:h-16"
+                    />
                   </div>
-                  <h3 className="font-editorial text-[1.18rem] text-[#321E14] leading-snug">
-                    {isSelectedUnlocked ? selectedCopy.name : h.lockedTitle}
-                  </h3>
-                  <p className="font-editorial italic text-[0.84rem] text-[#321E14]/70 mt-0.5 leading-snug">
-                    {isSelectedUnlocked
-                      ? selectedCopy.note
-                      : h.lockedSpotlightHint(selectedSpecimen.value)}
-                  </p>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11px] uppercase tracking-[0.14em] text-[#321E14]/65 mb-0.5 tabular-nums">
+                      <span className="whitespace-nowrap">
+                        {h.cellLabel(selectedSpecimen.value)}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="italic normal-case tracking-normal font-editorial text-[0.9rem]">
+                        {isSelectedUnlocked
+                          ? selectedSpecimen.latinName
+                          : h.hiddenSpecies}
+                      </span>
+                    </div>
+                    <h3 className="font-editorial text-[1.18rem] text-[#321E14] leading-snug">
+                      {isSelectedUnlocked ? selectedCopy.name : h.lockedTitle}
+                    </h3>
+                    <p className="font-editorial italic text-[0.86rem] text-[#321E14]/70 mt-0.5 leading-snug">
+                      {isSelectedUnlocked
+                        ? selectedCopy.note
+                        : h.lockedSpotlightHint(selectedSpecimen.value)}
+                    </p>
+                  </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => openDetail(selectedSpecimen.value)}
                   data-testid="btn-open-detail"
-                  className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#321E14]/20 bg-[#FAF0DC] text-[11px] uppercase tracking-[0.14em] text-[#321E14] hover:bg-[#321E14] hover:text-[#FAF0DC] transition-colors shrink-0 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14]"
+                  className="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-full border border-[#321E14]/20 bg-[#FAF0DC] text-[11px] uppercase tracking-[0.14em] text-[#321E14] hover:bg-[#321E14] hover:text-[#FAF0DC] transition-colors shrink-0 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14]"
                 >
                   {h.openDetailBtn}
                 </button>

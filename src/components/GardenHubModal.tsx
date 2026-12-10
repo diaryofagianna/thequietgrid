@@ -204,7 +204,7 @@ export function GardenHubModal({
             aria-selected={tab === 'gardens'}
             data-testid="tab-gardens"
             onClick={() => setTab('gardens')}
-            className={`min-h-[40px] px-2 rounded-[12px] text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer truncate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
+            className={`min-h-[42px] px-2 py-1.5 rounded-[12px] text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] leading-tight text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
               tab === 'gardens'
                 ? 'bg-[#FAF0DC] text-[#321E14] shadow-sm font-medium'
                 : 'text-[#321E14]/70 hover:text-[#321E14]'
@@ -218,7 +218,7 @@ export function GardenHubModal({
             aria-selected={tab === 'daily'}
             data-testid="tab-daily"
             onClick={() => setTab('daily')}
-            className={`min-h-[40px] px-2 rounded-[12px] text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer truncate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
+            className={`min-h-[42px] px-2 py-1.5 rounded-[12px] text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] leading-tight text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
               tab === 'daily'
                 ? 'bg-[#FAF0DC] text-[#321E14] shadow-sm font-medium'
                 : 'text-[#321E14]/70 hover:text-[#321E14]'
@@ -232,7 +232,7 @@ export function GardenHubModal({
             aria-selected={tab === 'backup'}
             data-testid="tab-backup"
             onClick={() => setTab('backup')}
-            className={`min-h-[40px] px-2 rounded-[12px] text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer truncate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
+            className={`min-h-[42px] px-2 py-1.5 rounded-[12px] text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] leading-tight text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
               tab === 'backup'
                 ? 'bg-[#FAF0DC] text-[#321E14] shadow-sm font-medium'
                 : 'text-[#321E14]/70 hover:text-[#321E14]'
@@ -263,7 +263,7 @@ export function GardenHubModal({
                       : 'border-[#321E14]/14 bg-white/45'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
                     <div className="min-w-0">
                       <p className="text-[11px] uppercase tracking-[0.14em] text-[#321E14]/65">
                         {gardenCopy.subtitle}
@@ -281,7 +281,7 @@ export function GardenHubModal({
                         onClose();
                       }}
                       data-testid={`btn-select-garden-${garden.id}`}
-                      className={`min-h-[40px] px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] shrink-0 whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
+                      className={`self-start min-h-[40px] px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] shrink-0 whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14] ${
                         isActive
                           ? 'border border-[#321E14]/20 bg-[#FAF0DC] text-[#321E14]/70 cursor-default'
                           : 'bg-[#321E14] text-[#FAF0DC] hover:bg-[#F15F57] hover:text-[#321E14] cursor-pointer'

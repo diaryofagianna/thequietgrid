@@ -881,7 +881,7 @@ export default function App() {
                 e.currentTarget.blur();
                 handleChangeLocale(e.target.value as Locale);
               }}
-              className="h-[28px] rounded-full border border-[#321E14]/18 bg-[#FAF0DC]/80 px-2.5 text-[10px] uppercase tracking-[0.14em] text-[#321E14] cursor-pointer shrink-0 hover:bg-[#E8EFCF]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14]"
+              className="h-[34px] sm:h-[30px] rounded-full border border-[#321E14]/18 bg-[#FAF0DC]/80 px-2.5 text-[10px] uppercase tracking-[0.14em] text-[#321E14] cursor-pointer shrink-0 hover:bg-[#E8EFCF]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14]"
             >
               {SUPPORTED_LOCALES.map((loc) => (
                 <option key={loc.code} value={loc.code}>

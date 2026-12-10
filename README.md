@@ -2,20 +2,52 @@
 
 > *« Un jardin qui se souvient de chaque pas, de chaque souffle. »*
 
-**Le Jardin de Nombres** là trò chơi giải đố 2048 mang phong cách **thực vật học kỹ thuật số (Digital Herbarium)**. Mỗi ô số được ghép mở khóa một mẫu vật trong khu vườn lưu trữ — từ mầm rêu nhỏ đến đóa hoa biểu tượng cuối cùng.
+<p align="center">
+  <img src="docs/cover.png" alt="Le Jardin de Nombres — Cover Banner" width="100%" />
+</p>
 
 <p align="center">
-  <img src="public/assets/aistudio/Le_Jardin_de_Nombres_861b6630.png" alt="Le Jardin de Nombres — artwork" width="260" />
+  <a href="https://diaryofagianna.github.io/thequietgrid/"><strong>🌿 Chơi bản Demo chính thức (Live Demo)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#demo-trực-quan">Demo GIF</a>
+  &nbsp;·&nbsp;
+  <a href="#trải-nghiệm-responsive">Responsive</a>
+  &nbsp;·&nbsp;
+  <a href="#tính-năng-chính">Tính năng</a>
+  &nbsp;·&nbsp;
+  <a href="#cài-đặt--chạy-dự-án">Cài đặt</a>
+</p>
+
+**Le Jardin de Nombres** là trò chơi giải đố 2048 mang phong cách **thực vật học kỹ thuật số (Digital Herbarium)**. Mỗi ô số được ghép mở khóa một mẫu vật trong khu vườn lưu trữ — từ mầm rêu nhỏ đến đóa hoa biểu tượng cuối cùng, hỗ trợ lưu tiến trình ngoại tuyến dưới dạng PWA.
+
+---
+
+## Demo trực quan
+
+<p align="center">
+  <img src="docs/demo.gif" alt="Le Jardin de Nombres — Gameplay & Herbier numérique demo" width="720" />
   <br />
-  <em>A quiet 2048 game inside a digital botanical archive.</em>
+  <em>Di chuyển 4×4, mở <strong>Herbier numérique</strong> (phím <code>H</code>) và xem trang chi tiết mẫu vật thực vật học.</em>
 </p>
 
 ---
 
-## Xem trước & ngôn ngữ thị giác
+## Trải nghiệm Responsive
+
+Giao diện tự động thích ứng từ màn hình desktop rộng đến điện thoại nhỏ (`320px–390px`) với thao tác vuốt cảm ứng, nút điều khiển gọn gàng và các hộp thoại không tràn ngang.
 
 <p align="center">
-  <img src="public/assets/aistudio/Palette_Card_1x_f8f11b4d.png" alt="Le Jardin de Nombres — Palette Card" width="300" />
+  <img src="docs/responsive.png" alt="Le Jardin de Nombres — Responsive Desktop & Mobile Showcase" width="100%" />
+</p>
+
+---
+
+## Ngôn ngữ thị giác & Social Preview
+
+<p align="center">
+  <img src="public/social-preview.png" alt="Le Jardin de Nombres — Social Preview (1200×630)" width="680" />
+  <br />
+  <em>Ảnh Social Preview chuẩn <code>1200×630</code> dùng cho OpenGraph, Twitter Card và GitHub Repository Social Preview.</em>
 </p>
 
 - **70% Paper Cream** (`#FAF0DC`): nền giấy lưu trữ ấm áp.
@@ -128,12 +160,17 @@ npm run preview
 ## Cấu trúc thư mục
 
 ```text
+├── docs/
+│   ├── cover.png                  # Cover banner cho GitHub README
+│   ├── demo.gif                   # GIF minh họa gameplay & Herbier
+│   └── responsive.png             # Minh họa giao diện Desktop & Mobile
 ├── public/
 │   ├── assets/
 │   │   ├── aistudio/              # Artwork và tư liệu hình ảnh
 │   │   └── herbarium/             # 11 ảnh mẫu vật, đặt theo giá trị ô
 │   ├── apple-touch-icon.png
-│   └── pwa-*.png                  # PWA icons
+│   ├── pwa-*.png                  # PWA icons
+│   └── social-preview.png         # Ảnh chia sẻ liên kết OpenGraph / Twitter (1200×630)
 ├── src/
 │   ├── components/
 │   │   ├── BotanicalIllustration.tsx
@@ -166,8 +203,8 @@ npm run preview
 
 ---
 
-## Triển khai
+## Triển khai & Chia sẻ
 
-Repository đã cấu hình GitHub Actions trong `.github/workflows/deploy.yml` để build và deploy GitHub Pages từ nhánh `main`. Vite tự đặt base path `/thequietgrid/` trong môi trường GitHub Actions.
-
-Để triển khai, đặt **Settings → Pages → Build and deployment → Source** thành **GitHub Actions** trong repository.
+- **Live Demo:** https://diaryofagianna.github.io/thequietgrid/
+- **GitHub Pages:** Workflow trong `.github/workflows/deploy.yml` tự động build và deploy từ nhánh `main` với base path `/thequietgrid/`. Đặt **Settings → Pages → Build and deployment → Source** thành **GitHub Actions** trong repository.
+- **Social Preview:** Thẻ OpenGraph (`og:image`), Twitter Card (`twitter:image`) và JSON-LD trong `index.html` đã trỏ tới `social-preview.png`. Trên GitHub, có thể tải lên `public/social-preview.png` trong **Settings → General → Social preview** để hiển thị thẻ xem trước khi chia sẻ link repository.
