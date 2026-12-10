@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Use the repository subpath on GitHub Pages, but keep the local dev server at /.
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/thequietgrid/' : '/',
     plugins: [
       react(),
       tailwindcss(),
