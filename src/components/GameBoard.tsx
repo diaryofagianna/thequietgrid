@@ -1,9 +1,11 @@
 import { useRef, type PointerEvent } from 'react';
+import { getStrings, type Locale } from '../game/i18n';
 import type { Direction, Tile } from '../game/types';
 
 interface GameBoardProps {
   tiles: Tile[];
   overlay: 'win' | 'gameover' | null;
+  locale: Locale;
   onMove: (dir: Direction) => void;
   onContinue: () => void;
   onRestart: () => void;
@@ -44,11 +46,13 @@ const SWIPE_THRESHOLD_PX = 26;
 export function GameBoard({
   tiles,
   overlay,
+  locale,
   onMove,
   onContinue,
   onRestart,
 }: GameBoardProps) {
   const pointerOriginRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  const t = getStrings(locale);
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (overlay) return;
@@ -87,7 +91,7 @@ export function GameBoard({
       className="relative aspect-square w-full bg-[#321E14]/[0.05] border-2 border-[#321E14]/12 rounded-[32px] p-3.5 select-none touch-none"
       data-testid="game-board"
       role="region"
-      aria-label="Plateau de jeu 4 sur 4"
+      aria-label={t.boardAria}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
@@ -157,16 +161,14 @@ export function GameBoard({
           >
             {overlay === 'win' ? (
               <>
-                Félicitations <span className="text-[#F15F57]">✿</span>
+                {t.winTitle} <span className="text-[#F15F57]">✿</span>
               </>
             ) : (
-              'La fin du cycle'
+              t.gameOverTitle
             )}
           </h2>
           <p className="font-editorial italic text-[#321E14]/70 text-[0.95rem] max-w-[260px] mb-7 leading-relaxed">
-            {overlay === 'win'
-              ? 'The garden has reached its peak bloom.'
-              : 'Every number finds its peace eventually.'}
+            {overlay === 'win' ? t.winSubtitle : t.gameOverSubtitle}
           </p>
 
           <div className="flex flex-col items-center gap-2.5">
@@ -176,7 +178,7 @@ export function GameBoard({
                 onClick={onContinue}
                 className="min-h-[42px] px-9 py-2.5 bg-[#321E14] text-[#FAF0DC] rounded-full text-[11px] uppercase tracking-[0.2em] cursor-pointer transition-colors duration-200 hover:bg-[#F15F57] hover:text-[#321E14] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14]"
               >
-                Continuer ✦
+                {t.continueBtn}
               </button>
             )}
             <button
@@ -188,7 +190,7 @@ export function GameBoard({
                   : 'bg-[#321E14] text-[#FAF0DC] hover:bg-[#F15F57] hover:text-[#321E14]'
               }`}
             >
-              Recommencer
+              {t.restartBtn}
             </button>
           </div>
         </div>

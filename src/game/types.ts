@@ -2,6 +2,8 @@ export type Direction = 'left' | 'right' | 'up' | 'down';
 
 export type BoardGrid = number[][];
 
+export type GardenId = 'jardin-matinal' | 'serre-alpine' | 'jardin-nocturne' | 'defi-du-jour';
+
 export interface Tile {
   id: number;
   value: number;
@@ -17,6 +19,7 @@ export interface GameState {
   nextId: number;
   score: number;
   bestScore: number;
+  moves: number;
   won: boolean;
   gameOver: boolean;
   continued: boolean;
@@ -27,6 +30,7 @@ export interface PersistedState {
   grid: BoardGrid;
   score: number;
   bestScore: number;
+  moves?: number;
   won: boolean;
   gameOver: boolean;
   continued: boolean;

@@ -24,6 +24,7 @@ function makeStateFromGrid(
     nextId,
     score: 0,
     bestScore: 0,
+    moves: 0,
     won: false,
     gameOver: false,
     continued: false,
@@ -177,6 +178,7 @@ test('serializeState and parseSavedState preserve won, gameOver, continued, and 
     {
       score: 20480,
       bestScore: 25000,
+      moves: 42,
       won: true,
       gameOver: true,
       continued: true,
@@ -188,6 +190,7 @@ test('serializeState and parseSavedState preserve won, gameOver, continued, and 
   assert.ok(restored);
   assert.equal(restored.score, 20480);
   assert.equal(restored.bestScore, 25000);
+  assert.equal(restored.moves, 42);
   assert.equal(restored.won, true);
   assert.equal(restored.gameOver, true);
   assert.equal(restored.continued, true);
@@ -248,6 +251,28 @@ test('parseSavedState rejects corrupted grids and sanitizes invalid scores', () 
   assert.ok(sanitized);
   assert.equal(sanitized.score, 0);
   assert.equal(sanitized.bestScore, 0);
+  assert.equal(sanitized.moves, 0);
   assert.equal(sanitized.won, true);
+});
+
+test('moveBoard increments moves only on valid moves and respects spawnFourChance', () => {
+  const state = makeStateFromGrid([
+    [2, 2, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ]);
+
+  // No-op up does not increment moves
+  const noop = moveBoard(state, 'up', () => 0.75, 0.28);
+  assert.equal(noop.moved, false);
+  assert.equal(noop.state.moves, 0);
+
+  // rng() = 0.75 >= 1 - 0.28 (0.72) -> spawns a 4
+  const valid = moveBoard(state, 'left', () => 0.75, 0.28);
+  assert.equal(valid.moved, true);
+  assert.equal(valid.state.moves, 1);
+  const nonZero = valid.state.grid.flat().filter((v) => v > 0);
+  assert.deepEqual(nonZero, [4, 4]);
 });
 

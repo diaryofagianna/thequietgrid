@@ -1,14 +1,25 @@
+import { useEffect, useState } from 'react';
+import { getSpecimenImagePath } from '../game/herbarium';
+
 interface BotanicalIllustrationProps {
   value: number;
   locked?: boolean;
+  alt?: string;
   className?: string;
 }
 
 export function BotanicalIllustration({
   value,
   locked = false,
+  alt = '',
   className = 'w-12 h-12',
 }: BotanicalIllustrationProps) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [value, locked]);
+
   if (locked) {
     return (
       <svg
@@ -40,6 +51,26 @@ export function BotanicalIllustration({
           strokeDasharray="3 3"
         />
       </svg>
+    );
+  }
+
+  const baseUrl =
+    typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : '/';
+  const imageSrc = getSpecimenImagePath(value, baseUrl);
+
+  if (imageSrc && !imgError) {
+    return (
+      <img
+        src={imageSrc}
+        alt={alt}
+        draggable={false}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setImgError(true)}
+        className={`${className} object-contain select-none`}
+      />
     );
   }
 

@@ -27,19 +27,19 @@ body {
   min-height: 100%;
   background-color: var(--paper-cream);
   color: var(--reading-ink);
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'IBM Plex Mono', monospace;
 }
 
 .font-editorial {
-  font-family: 'IM Fell English', Georgia, serif;
+  font-family: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
 }
 
 .font-script {
-  font-family: 'Pinyon Script', cursive;
+  font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
 }
 
 .font-mono-label {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'IBM Plex Mono', monospace;
 }
 
 /* Soft atmospheric washes (20% atmosphere over 70% paper cream) */

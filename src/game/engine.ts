@@ -47,6 +47,7 @@ export function spawnRandomTile(
   tiles: Tile[],
   nextId: number,
   rng: RandomFn = Math.random,
+  spawnFourChance = 0.1,
 ): { grid: BoardGrid; tiles: Tile[]; nextId: number; spawned: Tile | null } {
   const empty = getEmptyCells(grid);
   if (empty.length === 0) {
@@ -55,7 +56,7 @@ export function spawnRandomTile(
 
   const pickIndex = Math.min(empty.length - 1, Math.floor(rng() * empty.length));
   const [row, col] = empty[pickIndex];
-  const value = rng() < 0.9 ? 2 : 4;
+  const value = rng() < 1 - spawnFourChance ? 2 : 4;
 
   const nextGrid = cloneGrid(grid);
   nextGrid[row][col] = value;
@@ -79,17 +80,18 @@ export function spawnRandomTile(
 export function createInitialState(
   bestScore = 0,
   rng: RandomFn = Math.random,
+  spawnFourChance = 0.1,
 ): GameState {
   let grid = createEmptyGrid();
   let tiles: Tile[] = [];
   let nextId = 1;
 
-  const first = spawnRandomTile(grid, tiles, nextId, rng);
+  const first = spawnRandomTile(grid, tiles, nextId, rng, spawnFourChance);
   grid = first.grid;
   tiles = first.tiles;
   nextId = first.nextId;
 
-  const second = spawnRandomTile(grid, tiles, nextId, rng);
+  const second = spawnRandomTile(grid, tiles, nextId, rng, spawnFourChance);
   grid = second.grid;
   tiles = second.tiles;
   nextId = second.nextId;
@@ -100,6 +102,7 @@ export function createInitialState(
     nextId,
     score: 0,
     bestScore,
+    moves: 0,
     won: false,
     gameOver: false,
     continued: false,
@@ -144,6 +147,7 @@ export function moveBoard(
   state: GameState,
   dir: Direction,
   rng: RandomFn = Math.random,
+  spawnFourChance = 0.1,
 ): { state: GameState; moved: boolean } {
   if (state.gameOver) {
     return { state, moved: false };
@@ -220,7 +224,13 @@ export function moveBoard(
     return { state, moved: false };
   }
 
-  const spawnedResult = spawnRandomTile(nextGrid, nextTiles, nextId, rng);
+  const spawnedResult = spawnRandomTile(
+    nextGrid,
+    nextTiles,
+    nextId,
+    rng,
+    spawnFourChance,
+  );
   const nextScore = state.score + gained;
   const nextBestScore = Math.max(state.bestScore, nextScore);
 
@@ -238,6 +248,7 @@ export function moveBoard(
       nextId: spawnedResult.nextId,
       score: nextScore,
       bestScore: nextBestScore,
+      moves: state.moves + 1,
       won,
       gameOver,
       continued,
@@ -261,6 +272,7 @@ export function serializeState(state: GameState): string {
     grid: state.grid,
     score: state.score,
     bestScore: state.bestScore,
+    moves: state.moves,
     won: state.won,
     gameOver: state.gameOver,
     continued: state.continued,
@@ -314,6 +326,12 @@ export function parseSavedState(raw: string | null): GameState | null {
         ? parsed.bestScore
         : 0;
     const bestScore = Math.max(rawBest, score);
+    const moves =
+      typeof parsed.moves === 'number' &&
+      Number.isInteger(parsed.moves) &&
+      parsed.moves >= 0
+        ? parsed.moves
+        : 0;
     const hasWinningTile = grid.some((row) => row.some((v) => v >= 2048));
 
     return {
@@ -322,6 +340,7 @@ export function parseSavedState(raw: string | null): GameState | null {
       nextId,
       score,
       bestScore,
+      moves,
       won: Boolean(parsed.won) || hasWinningTile,
       gameOver: Boolean(parsed.gameOver) || !hasAvailableMoves(grid),
       continued: Boolean(parsed.continued),
