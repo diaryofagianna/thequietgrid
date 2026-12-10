@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { Flower2, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { GameBoard } from './components/GameBoard';
+import { HerbariumModal } from './components/HerbariumModal';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAControls';
 import { ScoreCards } from './components/ScoreCards';
 import {
@@ -17,7 +18,15 @@ import {
   serializeState,
   shouldShowOverlay,
 } from './game/engine';
-import type { Direction, GameState } from './game/types';
+import {
+  getSpecimenByValue,
+  HERBARIUM_KEY,
+  mergeUnlockedValues,
+  parseHerbarium,
+  serializeHerbarium,
+  SPECIMENS,
+} from './game/herbarium';
+import type { BoardGrid, Direction, GameState } from './game/types';
 
 const MUTE_KEY = 'leJardin_muted_v1';
 
@@ -54,8 +63,42 @@ function loadInitialMuted(): boolean {
   }
 }
 
+function loadInitialHerbarium(initialGrid: BoardGrid): number[] {
+  let saved: number[] = [];
+  try {
+    saved = parseHerbarium(localStorage.getItem(HERBARIUM_KEY));
+  } catch {
+    // Ignore storage read errors
+  }
+  const { unlocked, newlyUnlocked } = mergeUnlockedValues(saved, initialGrid);
+  if (newlyUnlocked.length > 0) {
+    try {
+      localStorage.setItem(HERBARIUM_KEY, serializeHerbarium(unlocked));
+    } catch {
+      // Ignore storage write errors
+    }
+  }
+  return unlocked;
+}
+
 export default function App() {
   const [gameState, setGameState] = useState<GameState>(loadInitialGameState);
+  const [unlockedSpecimens, setUnlockedSpecimens] = useState<number[]>(() =>
+    loadInitialHerbarium(gameState.grid),
+  );
+  const unlockedRef = useRef<number[]>(unlockedSpecimens);
+  unlockedRef.current = unlockedSpecimens;
+
+  const [herbariumOpen, setHerbariumOpen] = useState<boolean>(false);
+  const [herbariumFocusValue, setHerbariumFocusValue] = useState<number | null>(
+    null,
+  );
+  const [discoveryNotice, setDiscoveryNotice] = useState<{
+    value: number;
+    frenchName: string;
+  } | null>(null);
+  const discoveryTimerRef = useRef<number | null>(null);
+
   const [muted, setMuted] = useState<boolean>(loadInitialMuted);
   const [recentlySaved, setRecentlySaved] = useState<boolean>(false);
   const saveTimerRef = useRef<number | null>(null);
@@ -80,8 +123,39 @@ export default function App() {
       if (saveTimerRef.current !== null) {
         window.clearTimeout(saveTimerRef.current);
       }
+      if (discoveryTimerRef.current !== null) {
+        window.clearTimeout(discoveryTimerRef.current);
+      }
     };
   }, []);
+
+  useEffect(() => {
+    const { unlocked, newlyUnlocked } = mergeUnlockedValues(
+      unlockedRef.current,
+      gameState.grid,
+    );
+    if (newlyUnlocked.length === 0) return;
+
+    unlockedRef.current = unlocked;
+    setUnlockedSpecimens(unlocked);
+    try {
+      localStorage.setItem(HERBARIUM_KEY, serializeHerbarium(unlocked));
+    } catch {
+      // Ignore storage write errors
+    }
+
+    const latestVal = newlyUnlocked[newlyUnlocked.length - 1];
+    const spec = getSpecimenByValue(latestVal);
+    if (spec) {
+      setDiscoveryNotice({ value: spec.value, frenchName: spec.frenchName });
+      if (discoveryTimerRef.current !== null) {
+        window.clearTimeout(discoveryTimerRef.current);
+      }
+      discoveryTimerRef.current = window.setTimeout(() => {
+        setDiscoveryNotice(null);
+      }, 3600);
+    }
+  }, [gameState.grid]);
 
   useEffect(() => {
     document.body.dataset.state = gameState.gameOver ? 'gameover' : 'playing';
@@ -151,6 +225,15 @@ export default function App() {
         return;
       }
 
+      if (e.key === 'h' || e.key === 'H') {
+        e.preventDefault();
+        setHerbariumFocusValue(null);
+        setHerbariumOpen((prev) => !prev);
+        return;
+      }
+
+      if (herbariumOpen) return;
+
       const dir = KEY_TO_DIR[e.key];
       if (dir) {
         e.preventDefault();
@@ -169,7 +252,7 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleMove, handleRestart, handleToggleMute]);
+  }, [handleMove, handleRestart, handleToggleMute, herbariumOpen]);
 
   const overlay = shouldShowOverlay(gameState);
 
@@ -203,6 +286,20 @@ export default function App() {
 
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton />
+            <button
+              type="button"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                setHerbariumFocusValue(null);
+                setHerbariumOpen(true);
+              }}
+              aria-label="Ouvrir l'herbier numérique"
+              title="Herbier (H)"
+              data-testid="btn-herbarium"
+              className="w-[42px] h-[42px] bg-[#FAF0DC]/80 border border-[#321E14]/15 rounded-full cursor-pointer flex items-center justify-center text-[#321E14] transition-colors duration-200 hover:bg-[#F5CAD9]/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#321E14]"
+            >
+              <Flower2 className="w-[17px] h-[17px]" aria-hidden="true" />
+            </button>
             <button
               type="button"
               onClick={(e) => {
@@ -248,9 +345,44 @@ export default function App() {
           onRestart={handleRestart}
         />
 
-        {/* Poetic footer & input hints */}
-        <footer className="mt-7 pt-5 border-t border-[#321E14]/10 flex flex-col items-center text-center">
-          <p className="font-editorial italic text-[0.85rem] text-[#321E14]/65 max-w-[280px] mb-3.5 leading-relaxed">
+        {/* Poetic footer, herbarium progress & input hints */}
+        <footer className="mt-6 pt-4 border-t border-[#321E14]/10 flex flex-col items-center text-center">
+          <div className="min-h-[24px] mb-3 flex items-center justify-center">
+            {discoveryNotice ? (
+              <button
+                type="button"
+                data-testid="discovery-notice"
+                onClick={() => {
+                  setHerbariumFocusValue(discoveryNotice.value);
+                  setHerbariumOpen(true);
+                }}
+                className="text-[11px] uppercase tracking-[0.16em] text-[#321E14] underline decoration-[#F15F57] underline-offset-4 cursor-pointer hover:opacity-80 whitespace-nowrap"
+              >
+                <span className="text-[#F15F57] mr-1.5" aria-hidden="true">
+                  ✿
+                </span>
+                Nouveau spécimen · {discoveryNotice.value}{' '}
+                {discoveryNotice.frenchName}
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-testid="herbarium-summary-link"
+                onClick={() => {
+                  setHerbariumFocusValue(null);
+                  setHerbariumOpen(true);
+                }}
+                className="text-[11px] uppercase tracking-[0.18em] text-[#321E14]/75 hover:text-[#321E14] hover:underline underline-offset-4 decoration-[#F15F57] cursor-pointer transition-colors tabular-nums whitespace-nowrap"
+              >
+                <span className="text-[#F15F57] mr-1.5" aria-hidden="true">
+                  ✿
+                </span>
+                Herbier · {unlockedSpecimens.length} / {SPECIMENS.length} spécimens
+              </button>
+            )}
+          </div>
+
+          <p className="font-editorial italic text-[0.85rem] text-[#321E14]/65 max-w-[280px] mb-3 leading-relaxed">
             &ldquo;Un jardin qui se souvient de chaque pas, de chaque souffle.&rdquo;
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[#321E14]/60 text-[10px] uppercase tracking-[0.18em]">
@@ -266,6 +398,12 @@ export default function App() {
       <div className="relative z-10 mt-6 font-script text-[1.1rem] text-[#321E14]/55">
         © 2026 diaryofagianna. All rights reserved.
       </div>
+      <HerbariumModal
+        open={herbariumOpen}
+        unlockedValues={unlockedSpecimens}
+        initialSelectedValue={herbariumFocusValue}
+        onClose={() => setHerbariumOpen(false)}
+      />
       <OfflineIndicator />
     </div>
   );
