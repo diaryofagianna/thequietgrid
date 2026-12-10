@@ -5,6 +5,7 @@ import {
   continueAfterWin,
   createInitialState,
   hasAvailableMoves,
+  isValidTileValue,
   moveBoard,
   parseSavedState,
   serializeState,
@@ -193,3 +194,60 @@ test('serializeState and parseSavedState preserve won, gameOver, continued, and 
   assert.equal(restored.tiles.length, 16);
   assert.equal(shouldShowOverlay(restored), 'gameover');
 });
+
+test('isValidTileValue accepts 0 and powers of two >= 2, rejects invalid numbers', () => {
+  assert.equal(isValidTileValue(0), true);
+  assert.equal(isValidTileValue(2), true);
+  assert.equal(isValidTileValue(2048), true);
+  assert.equal(isValidTileValue(8192), true);
+  assert.equal(isValidTileValue(1), false);
+  assert.equal(isValidTileValue(3), false);
+  assert.equal(isValidTileValue(6), false);
+  assert.equal(isValidTileValue(-4), false);
+  assert.equal(isValidTileValue(2.5), false);
+  assert.equal(isValidTileValue(NaN), false);
+});
+
+test('parseSavedState rejects corrupted grids and sanitizes invalid scores', () => {
+  const nonPowerOfTwo = JSON.stringify({
+    grid: [
+      [3, 2, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ],
+    score: 10,
+    bestScore: 10,
+  });
+  assert.equal(parseSavedState(nonPowerOfTwo), null);
+
+  const negativeTile = JSON.stringify({
+    grid: [
+      [-2, 2, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ],
+    score: 10,
+    bestScore: 10,
+  });
+  assert.equal(parseSavedState(negativeTile), null);
+
+  const weirdScores = JSON.stringify({
+    grid: [
+      [2048, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ],
+    score: -50,
+    bestScore: 12.5,
+    won: false,
+  });
+  const sanitized = parseSavedState(weirdScores);
+  assert.ok(sanitized);
+  assert.equal(sanitized.score, 0);
+  assert.equal(sanitized.bestScore, 0);
+  assert.equal(sanitized.won, true);
+});
+

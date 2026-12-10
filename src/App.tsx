@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { GameBoard } from './components/GameBoard';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAControls';
 import { ScoreCards } from './components/ScoreCards';
 import {
   playGameOverChime,
@@ -201,6 +202,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton />
             <button
               type="button"
               onClick={(e) => {
@@ -264,6 +266,7 @@ export default function App() {
       <div className="relative z-10 mt-6 font-script text-[1.1rem] text-[#321E14]/55">
         © 2026 diaryofagianna. All rights reserved.
       </div>
+      <OfflineIndicator />
     </div>
   );
 }

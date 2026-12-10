@@ -268,6 +268,15 @@ export function serializeState(state: GameState): string {
   return JSON.stringify(payload);
 }
 
+export function isValidTileValue(value: unknown): value is number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    return false;
+  }
+  if (value === 0) return true;
+  if (value < 2) return false;
+  return (value & (value - 1)) === 0;
+}
+
 export function parseSavedState(raw: string | null): GameState | null {
   if (!raw) return null;
   try {
@@ -279,7 +288,7 @@ export function parseSavedState(raw: string | null): GameState | null {
         (row) =>
           Array.isArray(row) &&
           row.length === GRID_SIZE &&
-          row.every((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0),
+          row.every((v) => isValidTileValue(v)),
       )
     ) {
       return null;
@@ -292,11 +301,20 @@ export function parseSavedState(raw: string | null): GameState | null {
 
     const grid = cloneGrid(parsed.grid);
     const { tiles, nextId } = buildTilesFromGrid(grid);
-    const score = typeof parsed.score === 'number' && parsed.score >= 0 ? parsed.score : 0;
-    const bestScore =
-      typeof parsed.bestScore === 'number' && parsed.bestScore >= 0
-        ? Math.max(parsed.bestScore, score)
-        : score;
+    const score =
+      typeof parsed.score === 'number' &&
+      Number.isInteger(parsed.score) &&
+      parsed.score >= 0
+        ? parsed.score
+        : 0;
+    const rawBest =
+      typeof parsed.bestScore === 'number' &&
+      Number.isInteger(parsed.bestScore) &&
+      parsed.bestScore >= 0
+        ? parsed.bestScore
+        : 0;
+    const bestScore = Math.max(rawBest, score);
+    const hasWinningTile = grid.some((row) => row.some((v) => v >= 2048));
 
     return {
       grid,
@@ -304,7 +322,7 @@ export function parseSavedState(raw: string | null): GameState | null {
       nextId,
       score,
       bestScore,
-      won: Boolean(parsed.won),
+      won: Boolean(parsed.won) || hasWinningTile,
       gameOver: Boolean(parsed.gameOver) || !hasAvailableMoves(grid),
       continued: Boolean(parsed.continued),
       lastMergedValues: [],
