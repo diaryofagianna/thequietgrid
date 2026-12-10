@@ -770,7 +770,10 @@ export default function App() {
         {/* Header */}
         <header className="mb-6 sm:mb-7">
           <div className="flex justify-between items-start gap-2.5">
-            <h1 className="font-editorial text-[1.95rem] max-[400px]:text-[1.5rem] text-[#321E14] leading-none">
+            <h1
+              lang="fr"
+              className="font-editorial text-[1.95rem] max-[400px]:text-[1.5rem] text-[#321E14] leading-none"
+            >
               Le Jardin{' '}
               <em className="font-script text-[1.45rem] max-[400px]:text-[1.2rem] text-[#F15F57] not-italic">
                 de

@@ -42,6 +42,40 @@ body {
   font-family: 'DM Mono', 'IBM Plex Mono', monospace;
 }
 
+/* Native Vietnamese & Cyrillic font stacks (prevents mixed-glyph fallback mid-word) */
+:lang(vi) {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+:lang(vi) .font-mono-label {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+:lang(vi) .font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+:lang(vi) .font-script {
+  font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+}
+
+:lang(ru) {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+:lang(ru) .font-mono-label {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+:lang(ru) .font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+:lang(ru) .font-script {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+}
+
 /* Soft atmospheric washes (20% atmosphere over 70% paper cream) */
 .jardin-atmosphere {
   background-color: var(--paper-cream);
