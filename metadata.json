@@ -1,6 +1,0 @@
-{
-  "name": "Le Jardin de Nombres",
-  "description": "Un jeu poétique de 2048 dans un herbier numérique — Le Jardin de Nombres.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
