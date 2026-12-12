@@ -3,7 +3,9 @@
 > *« Un jardin qui se souvient de chaque pas, de chaque souffle. »*
 
 <p align="center">
-  <img src="docs/cover.png" alt="Le Jardin de Nombres — Cover Banner" width="100%" />
+  <a href="https://diaryofagianna.github.io/thequietgrid/">
+    <img src="docs/cover.png" alt="Le Jardin de Nombres — Cover Banner (1280×640)" width="100%" />
+  </a>
 </p>
 
 <p align="center">
@@ -13,10 +15,14 @@
   &nbsp;·&nbsp;
   <a href="#trải-nghiệm-responsive">Responsive</a>
   &nbsp;·&nbsp;
+  <a href="#ngôn-ngữ-thị-giác--social-preview">Social Preview</a>
+  &nbsp;·&nbsp;
   <a href="#tính-năng-chính">Tính năng</a>
   &nbsp;·&nbsp;
   <a href="#cài-đặt--chạy-dự-án">Cài đặt</a>
 </p>
+
+> **Live Demo chính thức:** [https://diaryofagianna.github.io/thequietgrid/](https://diaryofagianna.github.io/thequietgrid/) — chơi trực tiếp trên trình duyệt hoặc thêm vào màn hình chính iPhone / Android để chơi ngoại tuyến.
 
 **Le Jardin de Nombres** là trò chơi giải đố 2048 mang phong cách **thực vật học kỹ thuật số (Digital Herbarium)**. Mỗi ô số được ghép mở khóa một mẫu vật trong khu vườn lưu trữ — từ mầm rêu nhỏ đến đóa hoa biểu tượng cuối cùng, hỗ trợ lưu tiến trình ngoại tuyến dưới dạng PWA.
 
@@ -27,7 +33,7 @@
 <p align="center">
   <img src="docs/demo.gif" alt="Le Jardin de Nombres — Gameplay & Herbier numérique demo" width="720" />
   <br />
-  <em>Di chuyển 4×4, mở <strong>Herbier numérique</strong> (phím <code>H</code>) và xem trang chi tiết mẫu vật thực vật học.</em>
+  <em>Lối chơi 4×4 ghép lên ô <strong>2048</strong>, mở <strong>Herbier numérique</strong> (phím <code>H</code>) và xem chi tiết mẫu vật thực vật học.</em>
 </p>
 
 ---
@@ -101,7 +107,7 @@ Bộ sưu tập có thể lọc theo **chủ đề**, **mùa** và **vùng đị
 - Giao diện hỗ trợ **Français, Tiếng Việt, Русский và English**.
 - Tự động lưu trạng thái trò chơi, kỷ lục, bộ sưu tập, thành tựu và thử thách trong `localStorage`.
 - **Xuất / nhập bản sao lưu JSON** để chuyển và khôi phục dữ liệu trên thiết bị khác.
-- Có thể cài đặt như **Progressive Web App (PWA)**; service worker hỗ trợ lưu tài nguyên để sử dụng ngoại tuyến và đồng bộ `start_url`/`scope`/`id` theo đúng base path triển khai (`/` hoặc `/thequietgrid/`).
+- Có thể cài đặt như **Progressive Web App (PWA)**; service worker hỗ trợ lưu tài nguyên để sử dụng ngoại tuyến, có nút cài đặt trong ứng dụng, chỉ báo trạng thái ngoại tuyến và tự động đồng bộ `start_url`/`scope`/`id`/icon theo đúng base path triển khai (`/` hoặc `/thequietgrid/`).
 - Có hướng dẫn thêm ứng dụng vào màn hình chính trên iOS kèm `apple-touch-icon.png` (180×180) riêng cho iPhone/iPad.
 
 ---
@@ -128,7 +134,7 @@ npm install
 # Chạy development server tại http://localhost:3000
 npm run dev
 
-# Chạy unit tests (engine, herbarium, gardens, storage, i18n, pwa)
+# Chạy 28 unit tests (engine, herbarium, gardens, storage, i18n, pwa)
 npm test
 
 # Kiểm tra TypeScript
@@ -198,7 +204,9 @@ npm run preview
 │   ├── ci.yml
 │   └── deploy.yml
 ├── index.html
+├── metadata.json
 ├── package.json
+├── tsconfig.json
 └── vite.config.ts
 ```
 
@@ -206,6 +214,6 @@ npm run preview
 
 ## Triển khai & Chia sẻ
 
-- **Live Demo:** https://diaryofagianna.github.io/thequietgrid/
-- **GitHub Pages:** Workflow trong `.github/workflows/deploy.yml` tự động build và deploy từ nhánh `main` với base path `/thequietgrid/` (cấu hình PWA manifest `start_url`, `scope`, `id` và icons tự động khớp theo base path thông qua `src/game/pwa.ts`). Đặt **Settings → Pages → Build and deployment → Source** thành **GitHub Actions** trong repository.
-- **Social Preview:** Thẻ OpenGraph (`og:image`), Twitter Card (`twitter:image`) và JSON-LD trong `index.html` đã trỏ tới `social-preview.png`. Trên GitHub, có thể tải lên `public/social-preview.png` trong **Settings → General → Social preview** để hiển thị thẻ xem trước khi chia sẻ link repository.
+- **Live Demo chính thức:** [https://diaryofagianna.github.io/thequietgrid/](https://diaryofagianna.github.io/thequietgrid/)
+- **GitHub Pages:** Workflow trong `.github/workflows/deploy.yml` tự động build và deploy từ nhánh `main` với base path `/thequietgrid/` (cấu hình PWA manifest `start_url`, `scope`, `id` và icons tự động khớp theo base path thông qua `src/game/pwa.ts`, hỗ trợ tùy chỉnh qua `VITE_BASE_PATH` khi cần). Đặt **Settings → Pages → Build and deployment → Source** thành **GitHub Actions** trong repository. Nếu trước đó đã lưu lối tắt phiên bản cũ lên màn hình chính điện thoại, hãy xóa lối tắt cũ và thêm lại sau khi deploy để cập nhật đường dẫn và icon mới.
+- **Social Preview:** Thẻ OpenGraph (`og:image`), Twitter Card (`twitter:image`) và JSON-LD trong `index.html` đã trỏ tới `https://diaryofagianna.github.io/thequietgrid/social-preview.png` (`1200×630`). Trên GitHub, có thể tải lên `public/social-preview.png` trong **Settings → General → Social preview** để hiển thị thẻ xem trước khi chia sẻ link repository.
