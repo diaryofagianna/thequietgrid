@@ -4,11 +4,14 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
+import {createPwaManifest, resolveBasePath} from './src/game/pwa.ts';
 
 export default defineConfig(() => {
+  const base = resolveBasePath(process.env);
+
   return {
     // Use the repository subpath on GitHub Pages, but keep the local dev server at /.
-    base: process.env.GITHUB_ACTIONS === 'true' ? '/thequietgrid/' : '/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -21,40 +24,9 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
           'assets/aistudio/Le_Jardin_de_Nombres_861b6630.png',
         ],
-        manifest: {
-          id: '/',
-          name: 'Le Jardin de Nombres',
-          short_name: 'Jardin 2048',
-          description:
-            'Un jeu poétique de 2048 dans un herbier numérique avec sauvegarde locale et mode hors ligne.',
-          theme_color: '#FAF0DC',
-          background_color: '#FAF0DC',
-          display: 'standalone',
-          start_url: '/',
-          scope: '/',
-          lang: 'fr',
-          icons: [
-            {
-              src: '/pwa-192x192.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/pwa-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/pwa-maskable-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
-            },
-          ],
-        },
+        manifest: createPwaManifest(base),
         workbox: {
+          cleanupOutdatedCaches: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['assets/aistudio/**', 'social-preview.png'],
           runtimeCaching: [

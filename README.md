@@ -101,7 +101,7 @@ Bộ sưu tập có thể lọc theo **chủ đề**, **mùa** và **vùng đị
 - Giao diện hỗ trợ **Français, Tiếng Việt, Русский và English**.
 - Tự động lưu trạng thái trò chơi, kỷ lục, bộ sưu tập, thành tựu và thử thách trong `localStorage`.
 - **Xuất / nhập bản sao lưu JSON** để chuyển và khôi phục dữ liệu trên thiết bị khác.
-- Có thể cài đặt như **Progressive Web App (PWA)**; service worker hỗ trợ lưu tài nguyên để sử dụng ngoại tuyến.
+- Có thể cài đặt như **Progressive Web App (PWA)**; service worker hỗ trợ lưu tài nguyên để sử dụng ngoại tuyến và đồng bộ `start_url`/`scope`/`id` theo đúng base path triển khai (`/` hoặc `/thequietgrid/`).
 - Có hướng dẫn thêm ứng dụng vào màn hình chính trên iOS.
 
 ---
@@ -128,7 +128,7 @@ npm install
 # Chạy development server tại http://localhost:3000
 npm run dev
 
-# Chạy unit tests (engine, herbarium, gardens, storage, i18n)
+# Chạy unit tests (engine, herbarium, gardens, storage, i18n, pwa)
 npm test
 
 # Kiểm tra TypeScript
@@ -185,6 +185,7 @@ npm run preview
 │   │   ├── gardens.ts              # Presets, daily challenge, achievements
 │   │   ├── herbarium.ts            # Catalog 11 mẫu vật và bộ lọc
 │   │   ├── i18n.ts                 # Nội dung 4 ngôn ngữ
+│   │   ├── pwa.ts                  # Chuẩn hóa base path & manifest PWA
 │   │   ├── storage.ts              # Xuất / nhập dữ liệu JSON
 │   │   ├── types.ts
 │   │   └── *.test.ts               # Unit tests
@@ -206,5 +207,5 @@ npm run preview
 ## Triển khai & Chia sẻ
 
 - **Live Demo:** https://diaryofagianna.github.io/thequietgrid/
-- **GitHub Pages:** Workflow trong `.github/workflows/deploy.yml` tự động build và deploy từ nhánh `main` với base path `/thequietgrid/`. Đặt **Settings → Pages → Build and deployment → Source** thành **GitHub Actions** trong repository.
+- **GitHub Pages:** Workflow trong `.github/workflows/deploy.yml` tự động build và deploy từ nhánh `main` với base path `/thequietgrid/` (cấu hình PWA manifest `start_url`, `scope`, `id` và icons tự động khớp theo base path thông qua `src/game/pwa.ts`). Đặt **Settings → Pages → Build and deployment → Source** thành **GitHub Actions** trong repository.
 - **Social Preview:** Thẻ OpenGraph (`og:image`), Twitter Card (`twitter:image`) và JSON-LD trong `index.html` đã trỏ tới `social-preview.png`. Trên GitHub, có thể tải lên `public/social-preview.png` trong **Settings → General → Social preview** để hiển thị thẻ xem trước khi chia sẻ link repository.
