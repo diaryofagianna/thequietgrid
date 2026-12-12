@@ -102,7 +102,7 @@ Bộ sưu tập có thể lọc theo **chủ đề**, **mùa** và **vùng đị
 - Tự động lưu trạng thái trò chơi, kỷ lục, bộ sưu tập, thành tựu và thử thách trong `localStorage`.
 - **Xuất / nhập bản sao lưu JSON** để chuyển và khôi phục dữ liệu trên thiết bị khác.
 - Có thể cài đặt như **Progressive Web App (PWA)**; service worker hỗ trợ lưu tài nguyên để sử dụng ngoại tuyến và đồng bộ `start_url`/`scope`/`id` theo đúng base path triển khai (`/` hoặc `/thequietgrid/`).
-- Có hướng dẫn thêm ứng dụng vào màn hình chính trên iOS.
+- Có hướng dẫn thêm ứng dụng vào màn hình chính trên iOS kèm `apple-touch-icon.png` (180×180) riêng cho iPhone/iPad.
 
 ---
 
@@ -168,7 +168,7 @@ npm run preview
 │   ├── assets/
 │   │   ├── aistudio/              # Artwork và tư liệu hình ảnh
 │   │   └── herbarium/             # 11 ảnh mẫu vật, đặt theo giá trị ô
-│   ├── apple-touch-icon.png
+│   ├── apple-touch-icon.png       # Icon màn hình chính iPhone/iPad (180×180)
 │   ├── pwa-*.png                  # PWA icons
 │   └── social-preview.png         # Ảnh chia sẻ liên kết OpenGraph / Twitter (1200×630)
 ├── src/
